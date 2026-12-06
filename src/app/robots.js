@@ -1,4 +1,4 @@
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { siteUrl } from "@/lib/siteUrl";
 
 // robots.txt : les pages privées ne sont pas explorées.
 export default function robots() {

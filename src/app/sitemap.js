@@ -1,6 +1,6 @@
 import { getSeasonRaces } from "@/lib/f1";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { siteUrl } from "@/lib/siteUrl";
 
 // sitemap.xml : pages publiques + une page de résultats par Grand Prix.
 export default async function sitemap() {
