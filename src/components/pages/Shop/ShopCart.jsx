@@ -266,8 +266,12 @@ export default function ShopCart() {
               >
                 {paying ? "Redirection vers le paiement..." : "Payer la commande"}
               </button>
-              <p className="text-xs text-white/40">
-                Paiement sécurisé par Stripe. Mode test : carte 4242 4242 4242 4242.
+              <p className="text-xs text-white/40 text-right">
+                En payant, vous acceptez les{" "}
+                <a href="/cgv" className="underline hover:text-white">
+                  conditions générales de vente
+                </a>
+                . Paiement sécurisé par Stripe. Mode test : carte 4242 4242 4242 4242.
               </p>
             </div>
           )}
