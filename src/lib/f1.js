@@ -9,16 +9,34 @@
 export const JOLPICA = "https://api.jolpi.ca/ergast/f1";
 export const OPENF1 = "https://api.openf1.org/v1";
 
+// Identifie le site auprès des API (bonne pratique pour les API publiques)
+const USER_AGENT = "F1Tracker/1.0 (projet etudiant; +https://b3-site-vitrine-f1.vercel.app)";
+
 // Durées de cache (en secondes)
 export const HOUR = 3600;
 export const DAY = 86400;
 
 export async function fetchJson(url, revalidate = HOUR) {
   try {
-    const res = await fetch(url, { next: { revalidate } });
-    if (!res.ok) return { data: null, error: true };
+    const res = await fetch(url, {
+      next: { revalidate },
+      // Certaines API publiques refusent les requêtes serveur non identifiées
+      headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+    });
+    if (!res.ok) {
+      // Visible dans le terminal de "npm run dev" et dans les logs Vercel
+      let detail = "";
+      try {
+        detail = (await res.text()).slice(0, 300);
+      } catch {
+        // corps illisible : on garde seulement le code HTTP
+      }
+      console.warn(`[API F1] ${res.status} ${res.statusText} : ${url}\n${detail}`);
+      return { data: null, error: true };
+    }
     return { data: await res.json(), error: false };
-  } catch {
+  } catch (err) {
+    console.warn(`[API F1] injoignable : ${url}`, err);
     return { data: null, error: true };
   }
 }
@@ -40,11 +58,32 @@ export async function getSeasonRaces() {
   return { races: data?.MRData?.RaceTable?.Races ?? [], error };
 }
 
+// Pilotes : OpenF1 d'abord (photos des pilotes), Jolpica en secours.
+// Pendant une séance en direct, OpenF1 réserve session_key=latest aux comptes
+// payants et renvoie 401 : sans secours, la page tomberait en panne à chaque
+// week-end de Grand Prix.
 export async function getDrivers() {
   const { data, error } = await fetchJson(
     `${OPENF1}/drivers?session_key=latest`,
   );
-  return { drivers: Array.isArray(data) ? data : [], error };
+  if (!error && Array.isArray(data) && data.length > 0) {
+    return { drivers: data, error: false };
+  }
+
+  const { standings, error: fallbackError } = await getDriverStandings();
+  if (fallbackError || standings.length === 0) {
+    return { drivers: [], error: true };
+  }
+
+  return {
+    drivers: standings.map(({ Driver, Constructors }) => ({
+      driver_number: Number(Driver.permanentNumber) || Driver.code,
+      full_name: `${Driver.givenName} ${Driver.familyName}`,
+      team_name: Constructors?.at(-1)?.name ?? "",
+      headshot_url: null, // Jolpica ne fournit pas de photo
+    })),
+    error: false,
+  };
 }
 
 export async function getDriverStandings() {

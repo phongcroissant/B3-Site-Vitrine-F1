@@ -44,14 +44,27 @@ export default function DriverList({ drivers, error }) {
               <span className="absolute top-3 right-4 text-4xl font-black text-white/10 leading-none">
                 {driver.driver_number}
               </span>
-              <img
-                src={driver.headshot_url}
-                alt={`Photo de ${driver.full_name}`}
-                loading="lazy"
-                width="150"
-                height="150"
-                className="mx-auto mt-4 drop-shadow-[0_8px_20px_rgba(225,6,0,0.35)]"
-              />
+              {driver.headshot_url ? (
+                <img
+                  src={driver.headshot_url}
+                  alt={`Photo de ${driver.full_name}`}
+                  loading="lazy"
+                  width="150"
+                  height="150"
+                  className="mx-auto mt-4 drop-shadow-[0_8px_20px_rgba(225,6,0,0.35)]"
+                />
+              ) : (
+                // Pas de photo (source de secours) : initiales du pilote
+                <div
+                  aria-hidden="true"
+                  className="mx-auto mt-4 w-[150px] h-[150px] rounded-full bg-white/5 flex items-center justify-center text-4xl font-black text-white/40"
+                >
+                  {driver.full_name
+                    .split(" ")
+                    .map((part) => part[0])
+                    .join("")}
+                </div>
+              )}
             </div>
             <div className="p-5 border-t border-white/5">
               <h2 className="text-lg font-bold text-white">

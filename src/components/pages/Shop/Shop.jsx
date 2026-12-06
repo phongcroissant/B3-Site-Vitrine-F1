@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { supabase } from "../../../lib/supabase";
+import { getOrCreateOpenCart } from "../../../lib/cart";
 import { useAuth } from "../../../context/AuthContext";
 import SearchBar from "../../ui/SearchBar";
 import PageHeading from "../../ui/PageHeading";
@@ -25,23 +26,12 @@ export default function Shop({ products, error }) {
       } = await supabase.auth.getUser();
       if (!user) return;
 
-      // 1. Récupérer ou créer le panier en cours
-      let { data: cart, error: selectError } = await supabase
-        .from("cart")
-        .select("id")
-        .eq("id_utilisateur", user.id)
-        .eq("statut", "en_cours")
-        .maybeSingle();
-      if (selectError) throw selectError;
-
-      if (!cart) {
-        const { data: newCart, error: insertError } = await supabase
-          .from("cart")
-          .insert({ id_utilisateur: user.id })
-          .select("id")
-          .single();
-        if (insertError) throw insertError;
-        cart = newCart;
+      // 1. Récupérer ou créer le panier ouvert
+      const cart = await getOrCreateOpenCart(user.id);
+      if (cart.statut === "en_attente_paiement") {
+        throw new Error(
+          "Un paiement est en cours : terminez-le ou annulez-le depuis votre panier.",
+        );
       }
 
       // 2. Ajouter le produit ou incrémenter la quantité via RPC
