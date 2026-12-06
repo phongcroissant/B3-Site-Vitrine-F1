@@ -28,6 +28,17 @@ describe("DriverList", () => {
     expect(screen.getByText("Aucune donnée")).toBeInTheDocument();
   });
 
+  it("affiche les initiales quand le pilote n'a pas de photo", () => {
+    render(
+      <DriverList
+        drivers={[{ driver_number: 4, full_name: "Lando Norris", team_name: "McLaren", headshot_url: null }]}
+        error={false}
+      />,
+    );
+    expect(screen.getByText("LN")).toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
   it("affiche tous les pilotes par défaut", () => {
     render(<DriverList drivers={drivers} error={false} />);
     expect(screen.getByText("Max Verstappen")).toBeInTheDocument();

@@ -9,7 +9,9 @@
 //   - On effectue la transition de statut du panier de façon contrôlée.
 //
 // Auth : le JWT de l'utilisateur est transmis dans l'en-tête Authorization et
-// propagé au client Supabase, donc auth.uid() et les politiques RLS s'appliquent.
+// propagé au client Supabase, donc auth.uid() et les politiques RLS s'appliquent
+// pour toutes les lectures. Seul le changement de statut (étape 5) utilise la
+// clé service_role, car les clients n'ont plus le droit de modifier cart (F1T-101).
 // -----------------------------------------------------------------------------
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -102,13 +104,23 @@ Deno.serve(async (req) => {
   total = Math.round(total * 100) / 100;
 
   // 5. Figer la commande : transition de statut contrôlée côté serveur.
-  const { error: updateError } = await supabase
+  // F1T-101 : les clients n'ont plus le droit de modifier cart (aucune politique
+  // UPDATE). Seul le serveur change le statut, avec la clé service_role.
+  // L'identité et la propriété du panier ont déjà été vérifiées aux étapes 1 et 2.
+  const admin = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
+
+  const { data: updated, error: updateError } = await admin
     .from("cart")
     .update({ statut: "valide" })
     .eq("id", cart.id)
-    .eq("statut", "en_cours"); // garde-fou anti double-validation
+    .eq("id_utilisateur", user.id)
+    .eq("statut", "en_cours") // garde-fou anti double-validation
+    .select("id");
 
-  if (updateError) {
+  if (updateError || !updated || updated.length !== 1) {
     return json({ error: "Validation de la commande impossible" }, 500, cors);
   }
 
