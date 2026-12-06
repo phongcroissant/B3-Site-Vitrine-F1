@@ -1,6 +1,7 @@
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
 import { siteUrl } from "@/lib/siteUrl";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           <Header />
           <main id="main-content">{children}</main>
+          <Footer />
         </AuthProvider>
       </body>
     </html>
