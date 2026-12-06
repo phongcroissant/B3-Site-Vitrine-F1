@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/siteUrl";
 
 // sitemap.xml : pages publiques + une page de résultats par Grand Prix.
 export default async function sitemap() {
-  const pages = ["", "/driverList", "/circuit", "/standings", "/standings/constructorsStanding", "/shop"];
+  const pages = ["", "/driverList", "/circuit", "/standings", "/standings/constructorsStanding", "/shop", "/mentions-legales", "/cgv", "/cgu", "/confidentialite"];
   const { races } = await getSeasonRaces();
 
   return [
