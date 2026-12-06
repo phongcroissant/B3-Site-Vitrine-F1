@@ -10,6 +10,15 @@
 -- statut, avec la clé service_role qui n'est pas soumise à la RLS.
 drop policy if exists "cart_update_own" on public.cart;
 
--- Ceinture et bretelles : même si une politique UPDATE était recréée par
--- erreur, les rôles côté client n'ont plus le privilège UPDATE sur la table.
-revoke update on public.cart from anon, authenticated;
+-- Droits explicites sur cart, sans dépendre des droits accordés par défaut
+-- par Supabase (qui varient selon les versions) :
+--   - anon (visiteur non connecté) : aucun accès ;
+--   - authenticated (client connecté) : lire, créer et supprimer son panier,
+--     mais jamais le modifier (UPDATE), donc jamais changer son statut ;
+--   - service_role (serveur) : tous les droits.
+-- La RLS (cart_select_own, cart_insert_own, cart_delete_own) limite toujours
+-- chaque client à ses propres paniers.
+revoke all on public.cart from anon, authenticated;
+grant select, insert, delete on public.cart to authenticated;
+grant all on public.cart to service_role;
+grant usage, select on sequence public.cart_id_seq to authenticated, service_role;
