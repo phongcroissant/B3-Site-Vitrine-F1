@@ -1,0 +1,158 @@
+{
+    "metrics": {
+        "http_req_sending": {
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0
+        },
+        "iteration_duration": {
+            "max": 3593.3142,
+            "p(90)": 2297.39663,
+            "p(95)": 2356.5983450000003,
+            "avg": 2054.0547193069324,
+            "min": 1398.1491,
+            "med": 2079.0522
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0.6132554455445545,
+            "min": 0,
+            "med": 0,
+            "max": 39.9517,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_blocked": {
+            "min": 0,
+            "med": 0,
+            "max": 64.5201,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 1.0305475247524751
+        },
+        "http_req_waiting": {
+            "avg": 1052.489417821782,
+            "min": 397.8135,
+            "med": 1078.65315,
+            "max": 2528.2568,
+            "p(90)": 1295.41131,
+            "p(95)": 1356.5172
+        },
+        "iterations": {
+            "rate": 2.0181552164255967,
+            "count": 202
+        },
+        "checkout_duration": {
+            "med": 1078.65315,
+            "max": 2528.2568,
+            "p(90)": 1296.0738000000001,
+            "p(95)": 1356.5172,
+            "avg": 1052.6492910891086,
+            "min": 397.8135,
+            "thresholds": {
+                "p(95)<3000": false
+            }
+        },
+        "http_req_receiving": {
+            "avg": 0.15987326732673265,
+            "min": 0,
+            "med": 0,
+            "max": 6.5158,
+            "p(90)": 0,
+            "p(95)": 0.7355149999999998
+        },
+        "vus": {
+            "max": 5,
+            "value": 1,
+            "min": 1
+        },
+        "vus_max": {
+            "value": 5,
+            "min": 5,
+            "max": 5
+        },
+        "http_req_duration": {
+            "avg": 1052.6492910891086,
+            "min": 397.8135,
+            "med": 1078.65315,
+            "max": 2528.2568,
+            "p(90)": 1296.0738000000001,
+            "p(95)": 1356.5172
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 1102.0539396739127,
+            "min": 865.0896,
+            "med": 1086.7874,
+            "max": 2528.2568,
+            "p(90)": 1300.8779200000001,
+            "p(95)": 1388.4323699999998
+        },
+        "http_req_connecting": {
+            "avg": 0.368880198019802,
+            "min": 0,
+            "med": 0,
+            "max": 15.6441,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "data_sent": {
+            "count": 21363,
+            "rate": 213.43490043811892
+        },
+        "data_received": {
+            "count": 141944,
+            "rate": 1418.1436833678954
+        },
+        "checks": {
+            "passes": 552,
+            "fails": 54,
+            "thresholds": {
+                "rate>0.99": true
+            },
+            "value": 0.9108910891089109
+        },
+        "http_reqs": {
+            "count": 202,
+            "rate": 2.0181552164255967
+        },
+        "http_req_failed": {
+            "passes": 18,
+            "fails": 184,
+            "thresholds": {
+                "rate<0.01": true
+            },
+            "value": 0.0891089108910891
+        }
+    },
+    "root_group": {
+        "checks": {
+            "200 : session de paiement créée": {
+                "path": "::200 : session de paiement créée",
+                "id": "9fd0703ffa65f43cf4c81babff9bd015",
+                "passes": 184,
+                "fails": 18,
+                "name": "200 : session de paiement créée"
+            },
+            "URL de paiement Stripe renvoyée": {
+                "path": "::URL de paiement Stripe renvoyée",
+                "id": "0e9363e8b75ca831cf91e4da024e57c8",
+                "passes": 184,
+                "fails": 18,
+                "name": "URL de paiement Stripe renvoyée"
+            },
+            "pas d'erreur serveur 5xx": {
+                "name": "pas d'erreur serveur 5xx",
+                "path": "::pas d'erreur serveur 5xx",
+                "id": "c3150b686cfb785c87306d65f860a791",
+                "passes": 184,
+                "fails": 18
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    }
+}
