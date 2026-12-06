@@ -16,11 +16,21 @@ export default function Page() {
       </p>
 
       <LegalSection title="Éditeur du site">
-        <p>
-          {legal.siteName} ({legal.siteUrl}) est édité par {legal.editor},{" "}
-          {legal.legalForm}, immatriculée sous le numéro {legal.siret}, dont le
-          siège est situé {legal.address}.
-        </p>
+        {legal.pedagogical ? (
+          <p>
+            {legal.siteName} ({legal.siteUrl}) est un projet pédagogique réalisé
+            par {legal.author} dans le cadre de sa formation. L'entreprise
+            cliente et ses représentants sont fictifs : le site n'a aucune
+            activité commerciale et la boutique fonctionne en environnement de
+            test, sans paiement réel.
+          </p>
+        ) : (
+          <p>
+            {legal.siteName} ({legal.siteUrl}) est édité par {legal.editor},{" "}
+            {legal.legalForm}, immatriculée sous le numéro {legal.siret}, dont
+            le siège est situé {legal.address}.
+          </p>
+        )}
         <p>Directrice de la publication : {legal.publicationDirector}.</p>
         <p>Contact : {legal.email}.</p>
         <p>Conception et développement : {legal.developer}.</p>
