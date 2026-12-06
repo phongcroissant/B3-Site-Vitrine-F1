@@ -7,9 +7,14 @@ export async function getProducts() {
       .from("products")
       .select("id, libelle, prix")
       .order("id");
-    if (error) return { products: [], error: true };
+    if (error) {
+      // Visible dans le terminal de "npm run dev" et dans les logs Vercel
+      console.error("[boutique] lecture des produits impossible :", error);
+      return { products: [], error: true };
+    }
     return { products: data ?? [], error: false };
-  } catch {
+  } catch (err) {
+    console.error("[boutique] Supabase injoignable :", err);
     return { products: [], error: true };
   }
 }

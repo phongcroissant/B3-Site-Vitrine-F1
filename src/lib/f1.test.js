@@ -19,9 +19,12 @@ describe("lib/f1 (données côté serveur)", () => {
     fetch.mockResolvedValue(ok({ a: 1 }));
     const res = await fetchJson("https://api.test/x", 60);
     expect(res).toEqual({ data: { a: 1 }, error: false });
-    expect(fetch).toHaveBeenCalledWith("https://api.test/x", {
-      next: { revalidate: 60 },
-    });
+    expect(fetch).toHaveBeenCalledWith(
+      "https://api.test/x",
+      expect.objectContaining({ next: { revalidate: 60 } }),
+    );
+    // le site s'identifie auprès des API publiques
+    expect(fetch.mock.calls[0][1].headers["User-Agent"]).toMatch(/^F1Tracker\//);
   });
 
   it("fetchJson renvoie une erreur si la réponse n'est pas OK", async () => {
@@ -69,10 +72,44 @@ describe("lib/f1 (données côté serveur)", () => {
     expect(fetch.mock.calls[0][0]).toBe("https://api.openf1.org/v1/drivers?session_key=latest");
   });
 
+  it("getDrivers passe par Jolpica si OpenF1 refuse (401 pendant une séance)", async () => {
+    fetch
+      .mockResolvedValueOnce({ ok: false, status: 401, statusText: "Unauthorized" })
+      .mockResolvedValueOnce(
+        ok({
+          MRData: {
+            StandingsTable: {
+              StandingsLists: [
+                {
+                  DriverStandings: [
+                    {
+                      Driver: { permanentNumber: "1", code: "VER", givenName: "Max", familyName: "Verstappen" },
+                      Constructors: [{ name: "Red Bull" }],
+                    },
+                  ],
+                },
+              ],
+            },
+          },
+        }),
+      );
+    const res = await getDrivers();
+    expect(res.error).toBe(false);
+    expect(res.drivers).toEqual([
+      { driver_number: 1, full_name: "Max Verstappen", team_name: "Red Bull", headshot_url: null },
+    ]);
+  });
+
+  it("getDrivers renvoie une erreur si les deux API échouent", async () => {
+    fetch.mockResolvedValue({ ok: false, status: 503, statusText: "Service Unavailable" });
+    const res = await getDrivers();
+    expect(res).toEqual({ drivers: [], error: true });
+  });
+
   it("getSeasonRaces met le calendrier en cache 24 h", async () => {
     fetch.mockResolvedValue(ok({ MRData: { RaceTable: { Races: [{ round: "1" }] } } }));
     const res = await getSeasonRaces();
     expect(res.races).toEqual([{ round: "1" }]);
-    expect(fetch.mock.calls[0][1]).toEqual({ next: { revalidate: 86400 } });
+    expect(fetch.mock.calls[0][1].next).toEqual({ revalidate: 86400 });
   });
 });
