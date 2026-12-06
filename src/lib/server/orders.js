@@ -137,7 +137,16 @@ export async function releaseStripeSession(stripe, sessionId) {
   const session = await stripe.checkout.sessions.retrieve(sessionId);
   if (session.status === "complete") return "paid";
   if (session.status === "open") {
-    await stripe.checkout.sessions.expire(sessionId);
+    try {
+      await stripe.checkout.sessions.expire(sessionId);
+    } catch (err) {
+      // Deux requêtes simultanées (double clic, deux onglets) peuvent vouloir
+      // fermer la même session : la seconde est refusée par Stripe car la
+      // session n'est plus ouverte. On relit son état au lieu d'échouer.
+      const latest = await stripe.checkout.sessions.retrieve(sessionId);
+      if (latest.status === "complete") return "paid";
+      if (latest.status === "open") throw err; // vrai problème avec Stripe
+    }
   }
   return "released";
 }
