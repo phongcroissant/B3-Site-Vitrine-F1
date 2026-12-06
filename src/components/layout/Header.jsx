@@ -28,8 +28,12 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Équivalent du NavLink de React Router : lien actif selon l'URL courante.
+  // Actif sur la page elle-même ou ses sous-pages (/standings/...), mais pas
+  // sur une page dont l'adresse commence pareil (/shopCart n'active pas /shop).
   const isActive = (href) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
