@@ -88,4 +88,15 @@ describe("POST /api/checkout", () => {
     expect(res.status).toBe(200);
     expect(stripe.checkout.sessions.expire).toHaveBeenCalledWith("cs_old");
   });
+
+  it("supporte deux paiements simultanés sur le même panier (session déjà fermée)", async () => {
+    db.findOpenCart.mockResolvedValue({ id: 7, statut: "en_attente_paiement", stripe_session_id: "cs_old" });
+    stripe.checkout.sessions.retrieve
+      .mockResolvedValueOnce({ status: "open" }) // lue avant que l'autre requête la ferme
+      .mockResolvedValueOnce({ status: "expired" }); // relue après le refus de Stripe
+    stripe.checkout.sessions.expire.mockRejectedValue(new Error("Only Checkout Sessions with a status of open can be expired"));
+    const res = await POST(req());
+    expect(res.status).toBe(200);
+    expect(stripe.checkout.sessions.create).toHaveBeenCalled();
+  });
 });
