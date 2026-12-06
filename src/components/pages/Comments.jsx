@@ -45,7 +45,7 @@ export default function CommentSection({ idRace }) {
 
   return (
     <div className="mt-10">
-      <h3 className="text-xl font-bold mb-4">Commentaires</h3>
+      <h2 className="text-xl font-bold mb-4">Commentaires</h2>
 
       {user ? (
         <form onSubmit={handleSubmit} className="mb-6">
