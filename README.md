@@ -19,7 +19,7 @@ Démontrer la capacité à analyser un besoin, à structurer un projet digital, 
 
 - Objectifs du projet : 
 
-Le projet Site Vitrine F1 est une application web monopage (SPA) permettant aux passionnés de Formule 1 de consulter des données en temps réel : résultats de courses, classements pilotes et constructeurs, liste des pilotes, calendrier des circuits, et boutique en ligne. Le projet intègre une gestion d'authentification complète (inscription, connexion, routes protégées) et un système de commentaires par course.
+Le projet Site Vitrine F1 est une application web monopage (SPA) permettant aux passionnés de Formule 1 de consulter des données en temps réel : prochain Grand Prix et podium du dernier Grand Prix en page d'accueil, résultats de courses, classements pilotes et constructeurs, liste des pilotes, calendrier des circuits, boutique en ligne et présentation de l'offre Premium. Le projet intègre une gestion d'authentification complète (inscription, connexion, routes protégées) et un système de commentaires par course.
 
 - Sources de veille :  
 
@@ -105,7 +105,9 @@ charge, cf. Bloc 4).
 
 - Synthèse des besoins fonctionnels :  
 
-Consulter les résultats du dernier Grand Prix en page d'accueil  
+Voir en page d'accueil le prochain Grand Prix (compte à rebours) et le podium du dernier Grand Prix  
+Découvrir l'offre Premium (comparatif Gratuit / Premium, souscription prévue en V2)  
+Accéder au plan du site, au contact, à la déclaration d'accessibilité et aux pages légales  
 Lister les pilotes de la saison en cours avec photo et écurie  
 Afficher le calendrier complet des circuits de la saison  
 Consulter les résultats détaillés de chaque course par round  
@@ -176,7 +178,7 @@ Doit inclure :
 
 | Route                        | Page                                | Accès                          |
 |------------------------------|-------------------------------------|--------------------------------|
-| `/`                          | Accueil – résultats dernier GP      | Public                         |
+| `/`                          | Accueil – prochain GP, podium du dernier GP, Premium, boutique | Public |
 | `/driverList`                | Liste des pilotes de la saison      | Public                         |
 | `/circuit`                   | Calendrier des circuits             | Public                         |
 | `/raceResult/:round`         | Résultat + commentaires d'une course| Public                         |
@@ -184,6 +186,12 @@ Doit inclure :
 | `/standings/constructorsStanding` | Classement constructeurs       | Public                         |
 | `/shop`                      | Boutique – catalogue produits       | Public                         |
 | `/shopCart`                  | Panier utilisateur                  | Protégé (auth)                 |
+| `/orders`                    | Historique des commandes            | Protégé (auth)                 |
+| `/premium`                   | Offre Premium – comparatif (sans souscription) | Public              |
+| `/plan-du-site`              | Plan du site                        | Public                         |
+| `/contact`                   | Contact                             | Public                         |
+| `/accessibilite`             | Déclaration d'accessibilité (partiellement conforme) | Public        |
+| `/mentions-legales`, `/cgu`, `/cgv`, `/confidentialite` | Pages légales | Public              |
 | `/register`                  | Inscription                         | Public route (redir. si connecté) |
 | `/login`                     | Connexion                           | Public route (redir. si connecté) |
 | `*`                          | Page 404                            | Public                         |
@@ -250,7 +258,7 @@ React 19 a été retenu pour sa maturité, son écosystème et la facilité de c
 |----------------------------------|----------------------------------------------------------------------|
 | `App.jsx`                        | Routeur principal – BrowserRouter + Routes imbriquées               |
 | `layout/Header.jsx`              | Navigation principale – liens dynamiques selon auth, menu mobile    |
-| `pages/Home.jsx`                 | Résultats du dernier GP – tableau issu de l'API Ergast              |
+| `pages/Home.jsx`                 | Accueil (maquette V2) – prochain GP + compte à rebours, podium du dernier GP, Premium, boutique |
 | `pages/DriverList.jsx`           | Grille de cards pilotes – API OpenF1, tri par écurie                |
 | `pages/Races/Circuit.jsx`        | Liste des circuits de la saison avec lien vers les résultats        |
 | `pages/Races/RaceResult.jsx`     | Tableau de résultats + CommentSection intégrée                      |

@@ -8,7 +8,7 @@
 ## 1. Overview
 
 **F1 Showcase Site** is a single-page application (SPA) that lets Formula 1 fans browse
-live racing data — latest Grand Prix results, driver and constructor standings, the
+live racing data — next Grand Prix and latest podium, driver and constructor standings, the
 season's driver list and circuit calendar — alongside an online shop and a per-race
 comment system.
 
@@ -21,7 +21,11 @@ comment system.
 
 ### Main features
 
-- Latest Grand Prix results on the home page (external F1 API)
+- Home page: next Grand Prix with a countdown, podium of the latest Grand Prix,
+  quick links to drivers, circuits and standings, Premium offer and shop preview
+  (external F1 API + Supabase)
+- Premium page: Free vs Premium comparison (subscription planned for V2)
+- Information pages: sitemap, contact, accessibility statement, legal pages
 - Season driver list with team and photo
 - Full circuit calendar with links to each race result
 - Detailed per-round race results with a comment section
@@ -131,7 +135,7 @@ supabase/
 
 | Route | Page | Access |
 |---|---|---|
-| `/` | Home – latest GP results | Public |
+| `/` | Home – next GP (countdown), latest GP podium, Premium offer, shop preview | Public |
 | `/driverList` | Season driver list | Public |
 | `/circuit` | Circuit calendar | Public |
 | `/raceResult/:round` | Race result + comments | Public |
@@ -139,6 +143,12 @@ supabase/
 | `/standings/constructorsStanding` | Constructor standings | Public |
 | `/shop` | Shop catalogue | Public |
 | `/shopCart` | User cart | Protected (auth) |
+| `/orders` | Order history | Protected (auth) |
+| `/premium` | Premium offer – Free vs Premium comparison (no online subscription) | Public |
+| `/plan-du-site` | Sitemap | Public |
+| `/contact` | Contact | Public |
+| `/accessibilite` | Accessibility statement (partially compliant) | Public |
+| `/mentions-legales`, `/cgu`, `/cgv`, `/confidentialite` | Legal pages | Public |
 | `/register` | Sign up | Public (redirects if signed in) |
 | `/login` | Sign in | Public (redirects if signed in) |
 | `*` | 404 page | Public |
