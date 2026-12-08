@@ -4,9 +4,14 @@
    Identité F1 — palette racing + effets "waouh"
    =========================================================== */
 :root {
-  --f1-red: #e10600;
-  --f1-dark: #15151e;
-  --f1-carbon: #1f1f2b;
+  /* Charte G.2 du dossier, contrastes vérifiés (WCAG AA) */
+  --f1-red: #c82828; /* boutons (texte blanc 5,5:1) et éléments décoratifs */
+  --f1-red-text: #f87171; /* rouge lisible sur fond sombre : liens, prix (6,3:1) */
+  --f1-dark: #181a20; /* fond */
+  --f1-carbon: #1f222a; /* cartes */
+  --f1-surface: #262a33; /* cartes en relief, champs */
+  --f1-muted: #9ca3af; /* texte secondaire (6,9:1) */
+  --f1-border: rgba(255, 255, 255, 0.1);
 }
 
 /* Fond carbone animé sur tout le site */
@@ -119,7 +124,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.3em;
   font-size: 0.875rem;
-  color: #ef4444;
+  color: var(--f1-red-text);
   margin-bottom: 0.5rem;
 }
 
@@ -150,12 +155,14 @@ body {
 
 /* Lien d'accentuation rouge */
 .f1-link {
-  color: #ef4444;
+  color: var(--f1-red-text);
   font-weight: 600;
   transition: color 0.2s ease;
 }
 .f1-link:hover {
-  color: #f87171;
+  color: #fca5a5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* Onglet / lien de navigation en "pilule" */
@@ -179,4 +186,104 @@ body {
 }
 .f1-pill-idle:hover {
   color: #fff;
+}
+
+/* ===========================================================
+   Accessibilité (RGAA 4.1 / WCAG 2.2 AA)
+   =========================================================== */
+
+/* Focus clavier toujours visible */
+:focus-visible {
+  outline: 2px solid var(--f1-red-text);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+/* Lien d'évitement : invisible hors focus, bien lisible au focus */
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: #fff;
+  color: var(--f1-dark);
+  font-weight: 700;
+  border-radius: 0.5rem;
+}
+
+/* Les ancres de la page d'accueil ne passent pas sous l'en-tête collant */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Animations coupées si l'utilisateur a demandé moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===========================================================
+   Page d'accueil (maquette V2)
+   =========================================================== */
+
+/* Bandes de section séparées par un filet */
+.home-band {
+  border-top: 1px solid var(--f1-border);
+  padding-block: 3.5rem;
+}
+
+/* Carte sobre de la maquette (sans effet de survol) */
+.home-card {
+  background: var(--f1-carbon);
+  border: 1px solid var(--f1-border);
+  border-radius: 0.875rem;
+}
+
+/* Bouton secondaire : contour clair */
+.home-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.home-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Bouton principal : rouge plein, sans effet de brillance */
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--f1-red);
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+.home-btn:hover {
+  background: #a91f1f;
+}
+
+/* Carte cliquable « Explorer la saison » */
+.home-tile {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.home-tile:hover {
+  border-color: var(--f1-red);
+  transform: translateY(-3px);
 }

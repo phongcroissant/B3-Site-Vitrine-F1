@@ -10,6 +10,10 @@ const pages = [
     { name: "Circuit", path: "/circuit" },
     { name: "Classements", path: "/standings" },
     { name: "Boutique", path: "/shop" },
+    { name: "Premium", path: "/premium" },
+    { name: "Plan du site", path: "/plan-du-site" },
+    { name: "Contact", path: "/contact" },
+    { name: "Déclaration d'accessibilité", path: "/accessibilite" },
 ];
 
 test.describe('Conformité RGAA', () => {
