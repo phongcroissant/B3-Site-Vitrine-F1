@@ -53,6 +53,25 @@ export async function getRaceResult(round) {
   return { race: data?.MRData?.RaceTable?.Races?.[0] ?? null, error };
 }
 
+// Date et heure de départ d'une course (format Ergast : date + heure UTC).
+// Sans heure connue, on prend minuit UTC le jour de la course.
+export function raceStart(race) {
+  if (!race?.date) return null;
+  const start = new Date(`${race.date}T${race.time ?? "00:00:00Z"}`);
+  return Number.isNaN(start.getTime()) ? null : start;
+}
+
+// Prochaine course du calendrier : la première dont le départ n'est pas
+// encore passé. null quand la saison est terminée.
+export function findNextRace(races, now = new Date()) {
+  return (
+    races.find((race) => {
+      const start = raceStart(race);
+      return start !== null && start > now;
+    }) ?? null
+  );
+}
+
 export async function getSeasonRaces() {
   const { data, error } = await fetchJson(`${JOLPICA}/current/`, DAY);
   return { races: data?.MRData?.RaceTable?.Races ?? [], error };
