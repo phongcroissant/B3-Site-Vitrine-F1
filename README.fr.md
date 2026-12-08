@@ -8,7 +8,7 @@
 ## 1. Présentation
 
 **Site Vitrine F1** est une application web monopage (SPA) qui permet aux passionnés de
-Formule 1 de consulter des données de course — résultats du dernier Grand Prix,
+Formule 1 de consulter des données de course — prochain Grand Prix et podium du dernier Grand Prix,
 classements pilotes et constructeurs, liste des pilotes de la saison et calendrier des
 circuits — en plus d'une boutique en ligne et d'un système de commentaires par course.
 
@@ -21,7 +21,11 @@ circuits — en plus d'une boutique en ligne et d'un système de commentaires pa
 
 ### Fonctionnalités principales
 
-- Résultats du dernier Grand Prix sur la page d'accueil (API F1 externe)
+- Page d'accueil : prochain Grand Prix avec compte à rebours, podium du dernier Grand Prix,
+  accès rapide aux pilotes, circuits et classements, présentation de l'offre Premium et
+  aperçu de la boutique (API F1 externe + Supabase)
+- Page Premium : comparatif des offres Gratuit et Premium (souscription prévue en V2)
+- Pages d'information : plan du site, contact, déclaration d'accessibilité, pages légales
 - Liste des pilotes de la saison avec écurie et photo
 - Calendrier complet des circuits avec lien vers chaque résultat
 - Résultats détaillés par course (round) avec section commentaires
@@ -132,7 +136,7 @@ supabase/
 
 | Route | Page | Accès |
 |---|---|---|
-| `/` | Accueil – résultats du dernier GP | Public |
+| `/` | Accueil – prochain GP (compte à rebours), podium du dernier GP, offre Premium, aperçu boutique | Public |
 | `/driverList` | Liste des pilotes de la saison | Public |
 | `/circuit` | Calendrier des circuits | Public |
 | `/raceResult/:round` | Résultat de course + commentaires | Public |
@@ -140,6 +144,12 @@ supabase/
 | `/standings/constructorsStanding` | Classement constructeurs | Public |
 | `/shop` | Catalogue boutique | Public |
 | `/shopCart` | Panier utilisateur | Protégé (auth) |
+| `/orders` | Historique des commandes | Protégé (auth) |
+| `/premium` | Offre Premium – comparatif Gratuit / Premium (sans souscription en ligne) | Public |
+| `/plan-du-site` | Plan du site | Public |
+| `/contact` | Contact | Public |
+| `/accessibilite` | Déclaration d'accessibilité (partiellement conforme) | Public |
+| `/mentions-legales`, `/cgu`, `/cgv`, `/confidentialite` | Pages légales | Public |
 | `/register` | Inscription | Public (redirige si connecté) |
 | `/login` | Connexion | Public (redirige si connecté) |
 | `*` | Page 404 | Public |
