@@ -7,6 +7,8 @@ import {
   getDrivers,
   getSeasonRaces,
   getRaceResult,
+  raceStart,
+  findNextRace,
 } from "./f1";
 
 const ok = (payload) => ({ ok: true, json: () => Promise.resolve(payload) });
@@ -111,5 +113,23 @@ describe("lib/f1 (données côté serveur)", () => {
     const res = await getSeasonRaces();
     expect(res.races).toEqual([{ round: "1" }]);
     expect(fetch.mock.calls[0][1].next).toEqual({ revalidate: 86400 });
+  });
+
+  it("raceStart combine la date et l'heure UTC de la course", () => {
+    expect(raceStart({ date: "2026-12-06", time: "13:00:00Z" }).toISOString()).toBe(
+      "2026-12-06T13:00:00.000Z",
+    );
+    expect(raceStart({ date: "2026-12-06" }).toISOString()).toBe("2026-12-06T00:00:00.000Z");
+    expect(raceStart({})).toBeNull();
+  });
+
+  it("findNextRace renvoie la première course à venir, ou null en fin de saison", () => {
+    const races = [
+      { round: "1", date: "2026-03-08", time: "04:00:00Z" },
+      { round: "2", date: "2026-03-15", time: "07:00:00Z" },
+    ];
+    expect(findNextRace(races, new Date("2026-03-10T00:00:00Z")).round).toBe("2");
+    expect(findNextRace(races, new Date("2026-12-08T00:00:00Z"))).toBeNull();
+    expect(findNextRace([], new Date())).toBeNull();
   });
 });

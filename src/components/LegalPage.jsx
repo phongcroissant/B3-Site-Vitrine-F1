@@ -17,10 +17,11 @@ export default function LegalPage({ title, children }) {
   );
 }
 
-// Une section : un titre h2 et son contenu.
-export function LegalSection({ title, children }) {
+// Une section : un titre h2 et son contenu. `id` permet d'y faire un lien
+// direct (ex. /confidentialite#cookies depuis le pied de page).
+export function LegalSection({ id, title, children }) {
   return (
-    <section>
+    <section id={id}>
       <h2 className="text-xl font-bold text-white mb-3">{title}</h2>
       <div className="flex flex-col gap-3">{children}</div>
     </section>
