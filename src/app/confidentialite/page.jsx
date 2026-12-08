@@ -99,7 +99,7 @@ export default function Page() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Cookies et stockage local">
+      <LegalSection id="cookies" title="Cookies et stockage local">
         <p>
           {legal.siteName} n'utilise aucun cookie publicitaire ni de mesure
           d'audience. Seuls des éléments strictement nécessaires sont utilisés,
